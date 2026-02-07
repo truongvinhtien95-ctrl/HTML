@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Scam Hub | Bảo vệ không gian mạng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --danger: #ef233c;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f0f2f5;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* Video Background Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; font-weight: 800; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* Floating Navigation */
+        nav {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            max-width: 90%;
+            margin: -40px auto 0;
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        nav a {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        /* Content Sections */
+        .container { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+
+        .section { display: none; animation: fadeIn 0.8s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Scams Card Grid */
+        .scam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .scam-card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            transition: 0.4s;
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scam-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); }
+
+        .scam-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+
+        /* AI Detector Box */
+        .ai-box {
+            background: #1a1a2e;
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .ai-input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-scan {
+            background: linear-gradient(45deg, var(--primary), #4cc9f0);
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Step Indicator for Handle Section */
+        .step {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .step-num {
+            background: var(--danger);
+            color: white;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; flex-shrink: 0;
+        }
+
+        footer { background: #000; color: #666; padding: 50px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1 data-aos="zoom-in">CYBER ALERT 2026</h1>
+    <p data-aos="fade-up">Lá chắn thép bảo vệ bạn trước mọi thủ đoạn lừa đảo kỹ thuật số.</p>
+    <button class="btn-scan" onclick="showSection('scanner', this)" style="margin-top:20px;">Quét lừa đảo ngay</button>
+</div>
+
+<nav id="mainNav">
+    <a href="javascript:void(0)" onclick="showSection('home', this)" class="active"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="javascript:void(0)" onclick="showSection('types', this)"><i class="fa-solid fa-shield-virus"></i> Hình thức</a>
+    <a href="javascript:void(0)" onclick="showSection('scanner', this)"><i class="fa-solid fa-radar"></i> AI Detector</a>
+    <a href="javascript:void(0)" onclick="showSection('handle', this)"><i class="fa-solid fa-kit-medical"></i> Cấp cứu</a>
+</nav>
+
+<div class="container">
+    <div id="home" class="section" style="display: block;">
+        <div style="display: flex; gap: 50px; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <h2 style="font-size: 2.5rem;">Cảnh báo đỏ!</h2>
+                <p>Mỗi năm, hàng nghìn tỷ đồng bị chiếm đoạt qua mạng. Kẻ gian hiện nay sử dụng **AI Deepfake** để giả giọng nói người thân của bạn. Đừng để mình là nạn nhân tiếp theo.</p>
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" style="width:100%; border-radius:20px; margin-top:20px;">
+            </div>
+            <div style="flex: 1; min-width: 300px; background: white; padding: 40px; border-radius:30px; box-shadow: var(--shadow);">
+                <h3>Tin mới nhất</h3>
+                <hr>
+                <p>🔴 <b>07/02/2026:</b> Cảnh báo chiêu trò lừa đảo qua "Nhận quà lì xì đầu năm" trên Zalo.</p>
+                <p>🟡 <b>05/02/2026:</b> Phát hiện website giả mạo cổng thông tin Chính phủ.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="types" class="section">
+        <h2 align="center" style="font-size: 2.5rem; margin-bottom: 40px;">Bách khoa toàn thư Thủ đoạn</h2>
+        <div class="scam-grid">
+            <div class="scam-card" data-aos="fade-up">
+                <i class="fa-solid fa-user-secret"></i>
+                <h3>Deepfake Call</h3>
+                <p>Kẻ lừa đảo dùng AI mô phỏng gương mặt, giọng nói cha mẹ/con cái bạn để hỏi vay tiền khẩn cấp qua Video Call.</p>
+            </div>
+            <div class="scam-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-chart-line-down"></i>
+                <h3>Sàn đầu tư "Ma"</h3>
+                <p>Cam kết lãi 10%/ngày. Thực chất là mô hình Ponzi, lấy tiền người sau trả người trước rồi biến mất.</p>
+            </div>
+            <div class="scam-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-link-slash"></i>
+                <h3>Phishing 4.0</h3>
+                <p>Website giả mạo ngân hàng tinh vi đến mức có cả chứng chỉ bảo mật giả, chiếm đoạt mã OTP trong 1 giây.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="scanner" class="section">
+        <div class="ai-box">
+            <i class="fa-solid fa-robot" style="font-size: 4rem; color: #4cc9f0; margin-bottom: 20px;"></i>
+            <h2>AI Scam Detector</h2>
+            <p style="opacity: 0.7;">Dán tin nhắn, Email hoặc link nghi ngờ vào đây để AI phân tích rủi ro.</p>
+            <textarea class="ai-input" id="aiInput" rows="5" placeholder="Nhập nội dung nghi ngờ tại đây..."></textarea>
+            <br>
+            <button class="btn-scan" onclick="startScan()">Bắt đầu phân tích</button>
+            <div id="loading" style="display:none; margin-top: 20px;">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Đang truy xuất dữ liệu toàn cầu...
+            </div>
+            <div id="result" style="margin-top: 30px; font-size: 1.5rem; font-weight: 800;"></div>
+        </div>
+    </div>
+
+    <div id="handle" class="section">
+        <h2 align="center">Quy trình cấp cứu khi bị lừa</h2>
+        <div class="step" data-aos="fade-right">
+            <div class="step-num">1</div>
+            <div>
+                <h3>Khóa khẩn cấp</h3>
+                <p>Gọi ngay hotline ngân hàng để phong tỏa tài khoản và thẻ tín dụng.</p>
+            </div>
+        </div>
+        <div class="step" data-aos="fade-right" data-aos-delay="100">
+            <div class="step-num">2</div>
+            <div>
+                <h3>Thu thập bằng chứng</h3>
+                <p>Chụp ảnh màn hình tin nhắn, số điện thoại, lệnh chuyển tiền. KHÔNG xóa lịch sử chat.</p>
+            </div>
+        </div>
+        <div class="step" data-aos="fade-right" data-aos-delay="200">
+            <div class="step-num">3</div>
+            <div>
+                <h3>Trình báo</h3>
+                <p>Gửi đơn tố giác đến cơ quan Công an gần nhất hoặc qua đường dây nóng 113.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Anti-Scam Hub | Bảo mật là ưu tiên hàng đầu</p>
+    <div style="margin-top: 20px;">
+        <i class="fa-brands fa-facebook fa-2x" style="margin: 0 10px;"></i>
+        <i class="fa-brands fa-twitter fa-2x" style="margin: 0 10px;"></i>
+        <i class="fa-brands fa-linkedin fa-2x" style="margin: 0 10px;"></i>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+
+    function showSection(id, btn) {
+        document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        if(btn) btn.classList.add('active');
+
+        window.scrollTo({ top: 500, behavior: 'smooth' });
+    }
+
+    function startScan() {
+        const text = document.getElementById('aiInput').value;
+        const loader = document.getElementById('loading');
+        const res = document.getElementById('result');
+        
+        if(!text) return alert("Vui lòng nhập nội dung!");
+
+        loader.style.display = 'block';
+        res.innerText = "";
+
+        // Giả lập AI phân tích
+        setTimeout(() => {
+            loader.style.display = 'none';
+            const scamKeywords = ['chuyển tiền', 'otp', 'trúng thưởng', 'sh', 'quà', 'vay', 'đầu tư', 'lãi', 'công an'];
+            let score = 0;
+            scamKeywords.forEach(word => { if(text.toLowerCase().includes(word)) score += 30; });
+
+            if(score >= 60) {
+                res.innerHTML = "<span style='color: #ef233c;'>⚠️ NGUY HIỂM CAO: Dấu hiệu lừa đảo rõ rệt (" + score + "%)</span>";
+            } else if (score > 0) {
+                res.innerHTML = "<span style='color: #ffb703;'>⚠️ CẢNH BÁO: Có dấu hiệu khả nghi. Cần xác minh thêm.</span>";
+            } else {
+                res.innerHTML = "<span style='color: #06d6a0;'>✅ AN TOÀN: Chưa phát hiện dấu hiệu lừa đảo phổ biến.</span>";
+            }
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
